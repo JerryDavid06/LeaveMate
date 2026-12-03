@@ -26,6 +26,9 @@ async function main() {
   process.once('SIGINT', () => void stop());
 }
 void main().catch((error) => {
-  console.error('LeaveMate startup failed. Check the environment and database schema.', { code: error.code ?? error.name });
+  console.error('LeaveMate startup failed. Check the environment and database schema.', {
+    code: error?.code ?? error?.name,
+    message: error instanceof Error ? error.message : 'Unknown startup error',
+  });
   process.exitCode = 1;
 });
